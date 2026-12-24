@@ -20,6 +20,7 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
+html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; background: var(--color-abyss); scroll-padding-top: 88px; }
 body { background: var(--color-abyss); color: var(--color-bone); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }

@@ -89,9 +89,52 @@ export const journey = {
   sub: 'Every system built is another fire kindled.',
   lit: 'Bonfire lit',
   items: [
-    { role: 'Project Manager · System Designer · Developer', org: 'Travel Platform · NDA', date: '2026–Present', lit: true, bullets: ['Leading project planning, requirement analysis, and system architecture.', 'Contributing to technical decisions and backend development.'] },
-    { role: 'Full-Stack Developer', org: 'KIMOTEH · E-commerce Platform', date: '2026', lit: true, bullets: ['Designed and developed the platform from the ground up, including backend, frontend, and database architecture.', 'Implemented core e-commerce features, authentication, and business logic.'] },
-    { role: 'Full-Stack Developer', org: 'SetarehAds · Blog Platform', date: '2025', lit: false, bullets: ['Designed and developed the platform architecture and core application components.', 'Worked across backend, frontend, and database implementation.'] },
+    {
+      role: 'Project Manager · System Designer · Developer',
+      org: 'Travel Platform · NDA',
+      date: '2026–Present',
+      lit: true,
+      bullets: [
+        'Leading project planning, requirement analysis, and system architecture.',
+        'Contributing to technical decisions and backend development.',
+      ],
+    },
+    {
+      role: 'Backend Developer · Deployment',
+      org: 'KIMOTEH · E-commerce Platform',
+      date: '2026',
+      lit: false,
+      link: 'https://kimoteh.ir',
+      linkLabel: 'Visit',
+      bullets: [
+        'Built a Django e-commerce backend with PostgreSQL, Redis, and a customized RTL admin panel for management.',
+        'Integrated SMS OTP auth, ZarinPal payments, Tipax shipping API, and Cron jobs, then deployed on Ubuntu with Nginx, Gunicorn, Cloudflare, and SSL.',
+      ],
+    },
+    {
+      role: 'Django Developer · Deployment',
+      org: 'Laserchap · Digital Catalog Platform',
+      date: '2026',
+      lit: false,
+      link: 'https://laserchap.info',
+      linkLabel: 'Visit',
+      bullets: [
+        'Built a dynamic catalog and portfolio website for a laser cutting, engraving, and tampo printing business using Python and Django.',
+        'Implemented a Django admin panel to manage technical service specifications and site content, and deployed the project to production.',
+      ],
+    },
+    {
+      role: 'Django Developer · Deployment',
+      org: 'SetarehAds · Advertising Agency Platform',
+      date: '2026',
+      lit: false,
+      link: 'https://setarehads.com',
+      linkLabel: 'Visit',
+      bullets: [
+        'Designed and developed the web application for Golden Star Advertising Agency using Python and Django.',
+        'Configured a Django admin panel and handled end-to-end production deployment.',
+      ],
+    },
   ],
 };
 
@@ -103,11 +146,11 @@ export const relics = {
     desc: 'A reusable Django REST Framework toolkit built to standardize API responses, simplify common patterns, and reduce repetitive code.',
     tags: ['Python', 'Django', 'DRF', 'pytest'], label: 'Relic type: Developer Toolkit',
     demo: { req: 'APIResponse.success(data=payload)', res: '200 OK · Standardized JSON', note: 'Consistent API response structure' },
-    live: '#', github: '#',
+    live: '', github: '',
   },
   items: [
-    { title: 'Tipax API Integration', desc: 'An automated order-registration workflow built by integrating with the Tipax API.', tags: ['Python', 'REST API', 'Integration'], label: 'Boss defeated: Manual workflow', live: '#', github: '#' },
-    { title: 'Multi-Model Telegram Bot', desc: 'A Telegram chatbot connecting multiple LLM providers, with conversation context preserved across interactions.', tags: ['Python', 'LLM', 'OpenRouter', 'Telegram Bot API'], label: 'Relic type: Multi-model LLM application', live: '#', github: '#' },
+    { title: 'Tipax API Integration', desc: 'An automated order-registration workflow built by integrating with the Tipax API.', tags: ['Python', 'REST API', 'Integration'], label: 'Boss defeated: Manual workflow', live: '', github: '' },
+    { title: 'Multi-Model Telegram Bot', desc: 'A Telegram chatbot connecting multiple LLM providers, with conversation context preserved across interactions.', tags: ['Python', 'LLM', 'OpenRouter', 'Telegram Bot API'], label: 'Relic type: Multi-model LLM application', live: '', github: '' },
   ],
 };
 
