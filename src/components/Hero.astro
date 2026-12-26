@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Bonfire from './Bonfire.astro';
 import heroImg from '../assets/hero.png';
 import { hero } from '../data/content';
+import { seo } from '../data/seo';
 ---
 <section id="top" class="relative overflow-hidden">
   <canvas id="embers" class="pointer-events-none absolute inset-0 z-10 size-full" aria-hidden="true"></canvas>
@@ -20,7 +21,7 @@ import { hero } from '../data/content';
       </div>
 
       <h1 class="mt-10 font-display text-[clamp(56px,9vw,112px)] leading-none tracking-[.04em] text-gold" style="text-shadow:0 0 40px rgb(242 184 75/.18)">
-        {hero.name.toUpperCase()}
+        {hero.name.toUpperCase()}<span class="sr-only"> {seo.surname} ({seo.nameFa}), {seo.jobTitle}</span>
       </h1>
       <p class="mt-8 text-[clamp(20px,2.4vw,28px)] text-bone">{hero.role}</p>
       <p class="mt-6 max-w-[34ch] text-lg leading-relaxed text-ash lg:max-w-[40ch]">{hero.tagline}</p>

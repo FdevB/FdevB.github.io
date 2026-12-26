@@ -1,8 +1,7 @@
 ---
 import Bonfire from './Bonfire.astro';
-import { nav, site } from '../data/content';
-const base = import.meta.env.BASE_URL;
-const resumeHref = `${base}${site.resume}`.replace('//', '/');
+import { nav } from '../data/content';
+import { resumeHref } from '../data/resume';
 ---
 <header class="sticky top-0 z-50 border-b border-white/10 bg-abyss/90 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-[1168px] items-center justify-between px-6 lg:h-[66px] lg:px-0">
@@ -14,7 +13,7 @@ const resumeHref = `${base}${site.resume}`.replace('//', '/');
       {nav.map((i) => (
         <a href={`#${i.id}`} data-nav={i.id} class="nav-link py-6 text-[15px] text-ash transition-colors hover:text-bone">{i.label}</a>
       ))}
-      <a href={resumeHref} download class="border border-gold/50 px-4 py-2 text-sm text-bone transition hover:bg-gold/10 hover:shadow-[0_0_16px_rgb(242_184_75/.2)]">Download Résumé</a>
+      {resumeHref && <a href={resumeHref} download class="border border-gold/50 px-4 py-2 text-sm text-bone transition hover:bg-gold/10 hover:shadow-[0_0_16px_rgb(242_184_75/.2)]">Download Résumé</a>}
     </nav>
 
     <button id="menu-btn" class="grid size-11 place-items-center border border-white/20 md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
@@ -28,7 +27,7 @@ const resumeHref = `${base}${site.resume}`.replace('//', '/');
         <li><a href={`#${i.id}`} data-nav={i.id} class="flex items-baseline gap-6 py-4 text-lg text-bone data-[active=true]:text-gold">
           <span class="font-pixel text-sm text-ash">{i.n}</span>{i.label}</a></li>
       ))}
-      <li><a href={resumeHref} download class="flex items-baseline gap-6 py-4 text-lg text-gold"><span class="font-pixel text-sm text-ash">↓</span>Download Résumé</a></li>
+      {resumeHref && <li><a href={resumeHref} download class="flex items-baseline gap-6 py-4 text-lg text-gold"><span class="font-pixel text-sm text-ash">↓</span>Download Résumé</a></li>}
     </ul>
   </nav>
 </header>

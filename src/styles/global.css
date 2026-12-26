@@ -79,3 +79,9 @@ body { background: var(--color-abyss); color: var(--color-bone); font-family: va
   a, button, summary, [tabindex='0'] { cursor: inherit; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Attributes tooltip on touch screens: opened by tapping (data-open) */
+.skill[data-open] { z-index: 20; border-color: var(--glow); box-shadow: 0 0 24px var(--glow); }
+.skill[data-open] .tip { opacity: 1; translate: 0 0; }
+.skill-grid:has(.skill[data-open]) .skill:not([data-open]) { opacity: .45; }
+@media (max-width: 639px) { .tip[data-col='r']::after { left: auto; right: 24px; } }

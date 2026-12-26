@@ -1,37 +1,37 @@
 name: Deploy to GitHub Pages
-
 on:
-  push:
-    branches: [main]
+  push: { branches: [main] }
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      SITE: https://fdevb.github.io
-      BASE: /
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v3
-        with:
-          node-version: 24
-
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Compute site/base
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER}"; REPO="${GITHUB_REPOSITORY#*/}"
+          if [ -n "$SITE_URL" ]; then
+            # Custom domain (e.g. via Cloudflare): set repo variable SITE_URL = https://yourdomain.com
+            echo "SITE=${SITE_URL%/}" >> $GITHUB_ENV; echo "BASE=/" >> $GITHUB_ENV
+          elif [ "$REPO" = "${OWNER}.github.io" ]; then
+            echo "SITE=https://${OWNER}.github.io" >> $GITHUB_ENV; echo "BASE=/" >> $GITHUB_ENV
+          else
+            echo "SITE=https://${OWNER}.github.io" >> $GITHUB_ENV; echo "BASE=/${REPO}" >> $GITHUB_ENV
+          fi
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
-      - id: deployment
+      - id: d
         uses: actions/deploy-pages@v4

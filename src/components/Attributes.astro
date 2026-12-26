@@ -36,7 +36,7 @@ const SEG = 8;
                   {Array.from({ length: SEG }, (_, k) => <span class={`h-[3px] ${k < filled ? bar : 'bg-white/10'}`}></span>)}
                 </div>
               </div>
-              <div role="tooltip" class="tip pointer-events-none absolute inset-x-0 bottom-full z-30 mb-3 translate-y-1 p-4 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+              <div role="tooltip" data-col={j % 2 ? 'r' : 'l'} class={`tip pointer-events-none absolute bottom-full z-30 mb-3 w-[calc(200%+1rem)] sm:inset-x-0 sm:w-auto ${j % 2 ? 'right-0' : 'left-0'} translate-y-1 p-4 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100`}>
                 <p class="font-pixel text-xs uppercase tracking-wider text-gold">{s.name}</p>
                 <p class="mt-2 text-[15px] text-bone">{s.flavor}</p>
                 <p class="mt-1 text-sm text-ash">{s.use}</p>
@@ -53,7 +53,19 @@ const SEG = 8;
 <script>
   const root = document.getElementById('equip')!;
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const cards = [...root.querySelectorAll<HTMLElement>('.skill')];
+  const closeAll = () => cards.forEach((c) => c.removeAttribute('data-open'));
+  const touch = matchMedia('(hover: none)');
+  const toggle = (c: HTMLElement) => { const was = c.hasAttribute('data-open'); closeAll(); if (!was) c.setAttribute('data-open', ''); };
+  cards.forEach((c) => {
+    c.addEventListener('click', () => { if (touch.matches) toggle(c); });
+    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(c); } });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.skill')) closeAll(); });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && closeAll());
+
   const show = (t: HTMLButtonElement, focus = false) => {
+    closeAll();
     tabs.forEach((x) => {
       const on = x === t;
       x.setAttribute('aria-selected', String(on));
